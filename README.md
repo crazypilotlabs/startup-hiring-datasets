@@ -9,8 +9,8 @@ Last refreshed: **2026-12-31**
 | Dataset | Startups | Interactive Explorer |
 | --- | ---: | --- |
 | [US E-Verify, H-1B & PERM Startups Hiring](./us-everify-h1b-startups-hiring/README.md) | 4,661 | [Visa Check](https://backdoorai.app/visa-check) · [H-1B Startups](https://backdoorai.app/h1b-startups) |
-| [Remote Startups Hiring from India](./remote-startups-hiring-from-india/README.md) | 512 | [Remote SWE Jobs Open to India](https://backdoorai.app/remote-jobs/india/software-engineer) |
-| [Recently Funded Startups Hiring](./recently-funded-startups-hiring/README.md) | 472 | [Funded Startups Hiring](https://backdoorai.app/funding) |
+| [Remote Startups Hiring from India](./remote-startups-hiring-from-india/README.md) | 624 | [Remote SWE Jobs Open to India](https://backdoorai.app/remote-jobs/india/software-engineer) |
+| [Recently Funded Startups Hiring](./recently-funded-startups-hiring/README.md) | 151 | [Funded Startups Hiring](https://backdoorai.app/funding) |
 
 ## Methodology & Data Provenance
 

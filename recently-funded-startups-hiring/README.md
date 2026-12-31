@@ -2,7 +2,7 @@
 
 Startups with public funding rounds and currently active open roles verified on public ATS boards.
 
-- **Rows**: 472 funded startups with open roles
+- **Rows**: 151 funded startups with open roles
 - **Last synced**: 2026-12-31
 - **Interactive directory**: [Recently Funded Startups Hiring](https://backdoorai.app/funding)
 - **Data file**: [data.csv](./data.csv)
@@ -31,12 +31,12 @@ Startups with public funding rounds and currently active open roles verified on 
 | [Amigo AI](https://backdoorai.app/startups/amigo-ai) | series-a |  | 2026-12-15 | 1 | [Match](https://backdoorai.app/match?company=amigo-ai) |
 | [Nat Habit](https://backdoorai.app/startups/nat-habit) | seed |  | 2026-12-14 | 2 | [Match](https://backdoorai.app/match?company=nat-habit) |
 | [Oolka](https://backdoorai.app/startups/oolka) | series-b | $45 million | 2026-12-14 | 1 | [Match](https://backdoorai.app/match?company=oolka) |
+| [Reo.Dev](https://backdoorai.app/startups/reo-dev-2b21) | series-a | $11.3 million | 2026-12-13 | 9 | [Match](https://backdoorai.app/match?job=j07def9a1ca) |
 | [Reo.Dev](https://backdoorai.app/startups/reo-dev) | series-a | $11.3 million | 2026-12-13 | 1 | [Match](https://backdoorai.app/match?company=reo-dev) |
 | [HappyRobot](https://backdoorai.app/startups/happyrobot) | series-c | $150 million | 2026-12-12 | 1 | [Match](https://backdoorai.app/match?company=happyrobot) |
 | [Moreta](https://backdoorai.app/startups/moreta) | series-c | $100 million | 2026-12-12 | 1 | [Match](https://backdoorai.app/match?company=moreta) |
 | [Taskade](https://backdoorai.app/startups/taskade) | seed |  | 2026-12-12 | 1 | [Match](https://backdoorai.app/match?company=taskade) |
 | [Sotant](https://backdoorai.app/startups/sotant) | seed | $8 million | 2026-12-11 | 1 | [Match](https://backdoorai.app/match?company=sotant) |
 | [VAHN](https://backdoorai.app/startups/vahn) | seed |  | 2026-12-11 | 1 | [Match](https://backdoorai.app/match?company=vahn) |
+| [Runlayer](https://backdoorai.app/startups/runlayer) | series-a | $90M | 2026-12-10 | 23 | [Match](https://backdoorai.app/match?job=j01a9bc9e1f) |
 | [LearnTube.ai](https://backdoorai.app/startups/learntube-ai) | seed |  | 2026-12-10 | 1 | [Match](https://backdoorai.app/match?company=learntube-ai) |
-| [Encore](https://backdoorai.app/startups/encore) | seed |  | 2026-12-09 | 1 | [Match](https://backdoorai.app/match?company=encore) |
-| [Fibe](https://backdoorai.app/startups/fibe) | seed | $35 million | 2026-12-09 | 1 | [Match](https://backdoorai.app/match?company=fibe) |

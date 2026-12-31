@@ -28,7 +28,6 @@ jobs:
         env:
           SITE_URL: https://backdoorai.app
           JOBS_API_URL: https://jobs-api.backdoorai.app
-          ORIGIN_SECRET: ${{ secrets.ORIGIN_SECRET }}
         run: |
           set -euo pipefail
           STAGE_DIR="$(mktemp -d)"

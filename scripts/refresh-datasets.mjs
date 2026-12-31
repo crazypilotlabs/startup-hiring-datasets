@@ -24,8 +24,21 @@ if (!argVal("--out", "")) {
 
 const SITE_URL = (process.env.SITE_URL || "https://backdoorai.app").replace(/\/+$/, "");
 const JOBS_API_URL = (process.env.JOBS_API_URL || "https://jobs-api.backdoorai.app").replace(/\/+$/, "");
-const ORIGIN_SECRET = (process.env.ORIGIN_SECRET || "").trim();
 const AS_OF = new Date().toISOString().slice(0, 10);
+const ISO_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+
+function isValidIsoDate(raw) {
+  const s = String(raw || "").trim();
+  if (!ISO_DATE_RE.test(s)) return false;
+  const [y, m, d] = s.split("-").map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d));
+  return dt.getUTCFullYear() === y && dt.getUTCMonth() === m - 1 && dt.getUTCDate() === d;
+}
+
+const FUNDED_CUTOFF = (() => {
+  const [y, m, d] = AS_OF.split("-").map(Number);
+  return new Date(Date.UTC(y, m - 1, d) - 180 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+})();
 
 const NON_STARTUP_TLD_RE = /\.(?:edu|gov|mil)(?:\.[a-z]{2})?$/i;
 const NON_STARTUP_NAME_RE =
@@ -135,10 +148,10 @@ function writeOut(relPath, content) {
   writeFileSync(dest, content, "utf8");
 }
 
-async function fetchJson(url, extraHeaders = {}) {
+async function fetchJson(url) {
   try {
     const res = await fetch(url, {
-      headers: { accept: "application/json", ...extraHeaders },
+      headers: { accept: "application/json" },
       signal: AbortSignal.timeout(20000),
     });
     if (!res.ok) return null;
@@ -161,20 +174,84 @@ async function fetchHtml(url) {
   }
 }
 
-const secretHeaders = ORIGIN_SECRET ? { "x-backdoor-origin-secret": ORIGIN_SECRET } : {};
-
-// Pre-fetch live Worker JSON + HTML job indexes so visa/remote/funded rows preserve verified /match?job=<id> links.
+// Pre-fetch public live Worker JSON + HTML job indexes so visa/remote/funded rows preserve verified /match?job=<id> links.
 const liveJobIdBySlug = new Map();
 const liveJobIdByDomain = new Map();
+const remoteBySlug = new Map();
+const fundedBySlug = new Map();
 
-const liveJobsPayload = await fetchJson(JOBS_API_URL + "/api/jobs", secretHeaders);
-const liveJobs = Array.isArray(liveJobsPayload) ? liveJobsPayload : Array.isArray(liveJobsPayload?.jobs) ? liveJobsPayload.jobs : [];
-for (const j of liveJobs) {
-  const jobId = String(j?.featuredJobId || j?.jobId || j?.id || "").trim();
-  const slug = String(j?.employerSlug || "").trim();
-  const domain = normalizeDomain(j?.domain);
-  if (jobId && slug && !liveJobIdBySlug.has(slug)) liveJobIdBySlug.set(slug, jobId);
-  if (jobId && domain && !liveJobIdByDomain.has(domain)) liveJobIdByDomain.set(domain, jobId);
+function recordLiveJob(slug, domain, jobId) {
+  const id = String(jobId || "").trim();
+  if (!id) return;
+  if (slug && !liveJobIdBySlug.has(slug)) liveJobIdBySlug.set(slug, id);
+  const cleanDomain = normalizeDomain(domain);
+  if (cleanDomain && !liveJobIdByDomain.has(cleanDomain)) liveJobIdByDomain.set(cleanDomain, id);
+}
+
+const liveJobsPayload = await fetchJson(JOBS_API_URL + "/api/jobs");
+if (liveJobsPayload && typeof liveJobsPayload === "object") {
+  for (const item of Array.isArray(liveJobsPayload.remoteIndia) ? liveJobsPayload.remoteIndia : []) {
+    if (!item || !isClean(item.name, item.domain)) continue;
+    const name = String(item.name).trim();
+    const slug = String(item.slug || "").trim() || name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "startup";
+    const domain = normalizeDomain(item.domain);
+    const elig = String(item.remoteEligibility || "").trim();
+    if (
+      EXCLUDE_LIST_INDIA_RE.test(elig) ||
+      DIRECT_NEG_INDIA_RE.test(elig) ||
+      INDIA_EXCLUDED_AFTER_RE.test(elig) ||
+      NON_INDIA_ONLY_RE.test(elig) ||
+      ONLY_IN_NON_INDIA_RE.test(elig)
+    ) {
+      continue;
+    }
+    const jobId = String(item.featuredJobId || "").trim() || null;
+    const openings = Array.isArray(item.sampleOpenings) ? item.sampleOpenings.map((o) => String(o || "").trim()).filter(Boolean) : [];
+    const openRolesCount = Math.max(Number(item.openRolesCount || 0) || 0, openings.length, jobId ? 1 : 0);
+    if (openRolesCount <= 0) continue;
+    recordLiveJob(slug, domain, jobId);
+    remoteBySlug.set(slug, {
+      name,
+      slug,
+      domain,
+      stage: String(item.stage || "unknown").trim() || "unknown",
+      hqLocation: String(item.hqLocation || "").trim(),
+      remotePolicy: String(item.remotePolicy || "remote_ok").trim() || "remote_ok",
+      remoteEligibility: elig || "Remote (India)",
+      industries: Array.isArray(item.industries) ? item.industries.map((v) => String(v || "").trim()).filter(Boolean) : [],
+      openRolesCount,
+      openings,
+      jobId,
+    });
+  }
+
+  for (const item of Array.isArray(liveJobsPayload.recentlyFunded) ? liveJobsPayload.recentlyFunded : []) {
+    if (!item || !isClean(item.name, item.domain)) continue;
+    const name = String(item.name).trim();
+    const slug = String(item.slug || "").trim() || name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "startup";
+    const domain = normalizeDomain(item.domain);
+    const lastFundedDate = String(item.lastFundedDate || "").trim().slice(0, 10);
+    if (!isValidIsoDate(lastFundedDate) || lastFundedDate < FUNDED_CUTOFF) continue;
+    const jobId = String(item.featuredJobId || "").trim() || null;
+    const openings = Array.isArray(item.sampleOpenings) ? item.sampleOpenings.map((o) => String(o || "").trim()).filter(Boolean) : [];
+    const openRolesCount = Math.max(Number(item.openRolesCount || 0) || 0, openings.length, jobId ? 1 : 0);
+    if (openRolesCount <= 0) continue;
+    recordLiveJob(slug, domain, jobId);
+    fundedBySlug.set(slug, {
+      name,
+      slug,
+      domain,
+      stage: String(item.stage || "funded").trim() || "funded",
+      fundingAmount: String(item.fundingAmount || "").trim(),
+      lastFundedDate,
+      hqLocation: String(item.hqLocation || "").trim(),
+      remotePolicy: String(item.remotePolicy || "unknown").trim() || "unknown",
+      industries: Array.isArray(item.industries) ? item.industries.map((v) => String(v || "").trim()).filter(Boolean) : [],
+      openRolesCount,
+      openings,
+      jobId,
+    });
+  }
 }
 
 const h1bHtml = await fetchHtml(SITE_URL + "/h1b-startups");
@@ -183,15 +260,16 @@ collectHtmlJobIds(h1bHtml, liveJobIdBySlug);
 // 1. Refresh US E-Verify, H-1B & PERM Startups dataset (strictly separated federal columns)
 const visaPayload =
   (await fetchJson(SITE_URL + "/api/visa-index")) ||
-  (await fetchJson(JOBS_API_URL + "/api/visa-index", secretHeaders));
+  (await fetchJson(JOBS_API_URL + "/api/visa-index"));
 
 const visaRows = [];
 if (visaPayload && Array.isArray(visaPayload.startups)) {
+  const hasSources = Boolean(visaPayload.sources);
   const defaultAsOf = String(visaPayload?.generatedAt || AS_OF).slice(0, 10);
-  const uscisAsOf = String(visaPayload?.sources?.uscisH1bAsOf || defaultAsOf).slice(0, 10);
-  const dolLcaAsOf = String(visaPayload?.sources?.dolLcaAsOf || defaultAsOf).slice(0, 10);
-  const dolPermAsOf = String(visaPayload?.sources?.dolPermAsOf || defaultAsOf).slice(0, 10);
-  const eVerifyAsOf = String(visaPayload?.sources?.eVerifyAsOf || defaultAsOf).slice(0, 10);
+  const sourceUscisAsOf = String(hasSources ? (visaPayload.sources?.uscisH1bAsOf || "") : defaultAsOf).slice(0, 10);
+  const sourceDolLcaAsOf = String(hasSources ? (visaPayload.sources?.dolLcaAsOf || "") : defaultAsOf).slice(0, 10);
+  const sourceDolPermAsOf = String(hasSources ? (visaPayload.sources?.dolPermAsOf || "") : defaultAsOf).slice(0, 10);
+  const sourceEVerifyAsOf = String(hasSources ? (visaPayload.sources?.eVerifyAsOf || "") : defaultAsOf).slice(0, 10);
   for (const s of visaPayload.startups) {
     if (!s || !isClean(s.name, s.domain)) continue;
     const uscisH1bApprovals = Number(s.uscisApprovals || 0);
@@ -213,14 +291,14 @@ if (visaPayload && Array.isArray(visaPayload.startups)) {
       uscisH1bApprovals,
       uscisNewHires: Number(s.uscisNewEmployment || 0),
       uscisTransfers: Number(s.uscisTransfers || 0),
-      uscisAsOf,
+      uscisAsOf: uscisH1bApprovals > 0 ? sourceUscisAsOf : "",
       dolLcaFilings,
       dolLcaEntryLevel: Number(s.lcaEntryLevel || 0),
-      dolLcaAsOf,
+      dolLcaAsOf: dolLcaFilings > 0 ? sourceDolLcaAsOf : "",
       dolPermFilings,
-      dolPermAsOf,
+      dolPermAsOf: dolPermFilings > 0 ? sourceDolPermAsOf : "",
       eVerifyEnrolled,
-      eVerifyAsOf,
+      eVerifyAsOf: eVerifyEnrolled ? sourceEVerifyAsOf : "",
       roles: Array.isArray(s.roles) ? s.roles.filter(Boolean) : [],
       jobId,
     });
@@ -260,8 +338,7 @@ if (visaRows.length > 0) {
   );
 }
 
-// 2. Refresh Remote Startups Hiring from India dataset
-const remoteBySlug = new Map();
+// 2. Refresh Remote Startups Hiring from India dataset (supplementing /api/jobs with live HTML)
 const remotePages = [SITE_URL + "/remote-jobs/india", SITE_URL + "/remote-jobs/india/software-engineer"];
 for (const pageUrl of remotePages) {
   const html = await fetchHtml(pageUrl);
@@ -283,43 +360,25 @@ for (const pageUrl of remotePages) {
     const jobId = extractJobId(body) || m[1].trim() || null;
     const prev = remoteBySlug.get(slug);
     if (!prev) {
-      remoteBySlug.set(slug, { name, slug, domain: "", stage: "unknown", hqLocation: "", remotePolicy: "remote_ok", remoteEligibility: elig, industries: [], openings: title ? [title] : [], jobId });
+      remoteBySlug.set(slug, { name, slug, domain: "", stage: "unknown", hqLocation: "", remotePolicy: "remote_ok", remoteEligibility: elig, industries: [], openRolesCount: 1, openings: title ? [title] : [], jobId });
     } else {
       if (title) prev.openings.push(title);
+      prev.openRolesCount = Math.max(prev.openRolesCount, prev.openings.length);
       if (!prev.jobId && jobId) prev.jobId = jobId;
     }
   }
 }
 
-for (const j of liveJobs) {
-  const jobId = String(j?.featuredJobId || j?.jobId || j?.id || "").trim();
-  const name = String(j?.employerName || "").trim();
-  const slug = String(j?.employerSlug || "").trim();
-  if (!jobId || !name || !slug || !isClean(name, j?.domain)) continue;
-  const elig = classifyIndiaRemote(j?.locationLabel || "", String(j?.remotePolicy || "unknown"));
-  if (!elig) continue;
-  const prev = remoteBySlug.get(slug);
-  if (!prev) {
-    remoteBySlug.set(slug, {
-      name, slug, domain: String(j?.domain || ""), stage: String(j?.stage || "unknown"),
-      hqLocation: String(j?.hqLocation || ""), remotePolicy: String(j?.remotePolicy || "remote_ok"),
-      remoteEligibility: elig, industries: Array.isArray(j?.industries) ? j.industries : [],
-      openings: j?.title ? [String(j.title)] : [], jobId,
-    });
-  } else {
-    if (j?.title) prev.openings.push(String(j.title));
-    if (!prev.jobId) prev.jobId = jobId;
-  }
-}
-
-const remoteRows = [...remoteBySlug.values()];
+const remoteRows = [...remoteBySlug.values()].sort(
+  (a, b) => Math.max(b.openRolesCount, b.openings.length) - Math.max(a.openRolesCount, a.openings.length) || a.name.localeCompare(b.name)
+);
 if (remoteRows.length > 0) {
   const header = "name,slug,domain,stage,hq_location,remote_policy,remote_eligibility,industries,open_roles_count,sample_openings,backdoor_profile_url,match_url";
   const csv = [
     header,
     ...remoteRows.map((r) => [
       r.name, r.slug, r.domain, r.stage, r.hqLocation, r.remotePolicy, r.remoteEligibility,
-      r.industries.join("; "), Math.max(1, r.openings.length), [...new Set(r.openings)].slice(0, 5).join("; "),
+      r.industries.join("; "), Math.max(1, r.openRolesCount, r.openings.length), [...new Set(r.openings)].slice(0, 5).join("; "),
       SITE_URL + "/startups/" + r.slug, matchUrl(r.slug, r.jobId),
     ].map(escCsv).join(",")),
   ].join("\n") + "\n";
@@ -327,7 +386,7 @@ if (remoteRows.length > 0) {
 
   const tableRows = remoteRows.slice(0, 25).map((r) =>
     "| [" + escMd(r.name) + "](" + SITE_URL + "/startups/" + r.slug + ") | " +
-    escMd(r.remoteEligibility) + " | " + Math.max(1, r.openings.length) + " | " +
+    escMd(r.remoteEligibility) + " | " + Math.max(1, r.openRolesCount, r.openings.length) + " | " +
     escMd([...new Set(r.openings)].slice(0, 2).join("; ")) + " | [Match](" + matchUrl(r.slug, r.jobId) + ") |"
   ).join("\n");
   writeOut(
@@ -343,8 +402,7 @@ if (remoteRows.length > 0) {
   );
 }
 
-// 3. Refresh Recently Funded Startups Hiring dataset
-const fundedBySlug = new Map();
+// 3. Refresh Recently Funded Startups Hiring dataset (strictly YYYY-MM-DD within last 180 days)
 const fundingHtml = await fetchHtml(SITE_URL + "/funding");
 if (fundingHtml) {
   const cardJobs = new Map();
@@ -372,42 +430,33 @@ if (fundingHtml) {
     const slug = sm[1].trim();
     const name = stripTags(sm[2]);
     if (!isClean(name, "")) continue;
+    const lastFundedDate = stripTags(cells[3] || "").slice(0, 10);
+    if (!isValidIsoDate(lastFundedDate) || lastFundedDate < FUNDED_CUTOFF) continue;
     const openMatch = /(\d+)\s+open/i.exec(stripTags(cells[6] || ""));
     const info = cardJobs.get(slug);
     const jobId = extractJobId(tr) || (info ? info.jobId : null);
     const openRolesCount = Math.max(openMatch ? Number(openMatch[1]) : 0, info ? info.openings.length : 0, jobId ? 1 : 0);
     if (openRolesCount <= 0) continue;
-    fundedBySlug.set(slug, {
-      name, slug, domain: "", stage: stripTags(cells[1] || "") || "funded",
-      fundingAmount: stripTags(cells[2] || ""), lastFundedDate: stripTags(cells[3] || ""),
-      hqLocation: "", remotePolicy: "unknown", industries: [], openRolesCount,
-      openings: info ? [...info.openings] : [], jobId,
-    });
+    const prev = fundedBySlug.get(slug);
+    if (!prev) {
+      fundedBySlug.set(slug, {
+        name, slug, domain: "", stage: stripTags(cells[1] || "") || "funded",
+        fundingAmount: stripTags(cells[2] || ""), lastFundedDate,
+        hqLocation: "", remotePolicy: "unknown", industries: [], openRolesCount,
+        openings: info ? [...info.openings] : [], jobId,
+      });
+    } else {
+      prev.openRolesCount = Math.max(prev.openRolesCount, openRolesCount);
+      if (lastFundedDate > prev.lastFundedDate) prev.lastFundedDate = lastFundedDate;
+      if (!prev.jobId && jobId) prev.jobId = jobId;
+      if (info && info.openings.length > 0) prev.openings.push(...info.openings);
+    }
   }
 }
 
-for (const j of liveJobs) {
-  const jobId = String(j?.featuredJobId || j?.jobId || j?.id || "").trim();
-  const name = String(j?.employerName || "").trim();
-  const slug = String(j?.employerSlug || "").trim();
-  if (!jobId || !name || !slug || !isClean(name, j?.domain)) continue;
-  if (!j?.lastFundedDate && !j?.fundingAmount) continue;
-  const prev = fundedBySlug.get(slug);
-  if (!prev) {
-    fundedBySlug.set(slug, {
-      name, slug, domain: String(j?.domain || ""), stage: String(j?.stage || "funded"),
-      fundingAmount: String(j?.fundingAmount || ""), lastFundedDate: String(j?.lastFundedDate || ""),
-      hqLocation: String(j?.hqLocation || ""), remotePolicy: String(j?.remotePolicy || "unknown"),
-      industries: Array.isArray(j?.industries) ? j.industries : [],
-      openRolesCount: 1, openings: j?.title ? [String(j.title)] : [], jobId,
-    });
-  } else {
-    if (j?.title) prev.openings.push(String(j.title));
-    if (!prev.jobId) prev.jobId = jobId;
-  }
-}
-
-const fundedRows = [...fundedBySlug.values()];
+const fundedRows = [...fundedBySlug.values()].sort(
+  (a, b) => b.lastFundedDate.localeCompare(a.lastFundedDate) || Math.max(b.openRolesCount, b.openings.length) - Math.max(a.openRolesCount, a.openings.length) || a.name.localeCompare(b.name)
+);
 if (fundedRows.length > 0) {
   const header = "name,slug,domain,stage,funding_amount,last_funded_date,hq_location,remote_policy,industries,open_roles_count,sample_openings,backdoor_profile_url,match_url";
   const csv = [

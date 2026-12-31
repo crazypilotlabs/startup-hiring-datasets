@@ -31,7 +31,7 @@ Verified US startups matched across USCIS H-1B Employer Data Hub, DOL LCA filing
 | [6sense](https://backdoorai.app/startups/6sense) | San Francisco, CA | 36 | 13 | Yes | 10 | [Match](https://backdoorai.app/match?company=6sense) |
 | [TheGuarantors](https://backdoorai.app/startups/theguarantors) | New York, NY | 35 | 18 | Yes | 4 | [Match](https://backdoorai.app/match?job=j2d47ab890f) |
 | [Armada](https://backdoorai.app/startups/armada) | San Francisco, CA | 35 | 14 | Yes | 0 | [Match](https://backdoorai.app/match?company=armada) |
-| [Fivetran](https://backdoorai.app/startups/fivetran) | Oakland, CA | 34 | 19 | Yes | 2 | [Match](https://backdoorai.app/match?company=fivetran) |
+| [Fivetran](https://backdoorai.app/startups/fivetran) | Oakland, CA | 34 | 19 | Yes | 2 | [Match](https://backdoorai.app/match?job=jebd4661e2a) |
 | [Mapbox](https://backdoorai.app/startups/mapbox) | Washington, DC | 34 | 16 | Yes | 5 | [Match](https://backdoorai.app/match?company=mapbox) |
 | [Tekion](https://backdoorai.app/startups/tekion) | Pleasanton, CA | 34 | 16 | Yes | 5 | [Match](https://backdoorai.app/match?company=tekion) |
 | [LeanTaaS](https://backdoorai.app/startups/leantaas) | Santa Clara, CA | 34 | 15 | Yes | 4 | [Match](https://backdoorai.app/match?job=j173afe204b) |

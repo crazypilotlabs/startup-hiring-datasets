@@ -1,15 +1,9 @@
 # US E-Verify, H-1B & Green Card (PERM) Startups Hiring
 
-Verified US startups matched across USCIS H-1B Employer Data Hub, DOL LCA filings, DHS E-Verify public enrollment, and DOL PERM green card disclosures.
-
-- **Rows**: 4,661 clean startup employers (excluding universities, hospitals, staffing agencies, government entities, and public mega-caps)
+- **Rows**: 2,104 clean startup employers
 - **Last synced**: 2026-12-31
-- **Interactive tools**: [Backdoor Visa Check](https://backdoorai.app/visa-check) · [H-1B Startups Directory](https://backdoorai.app/h1b-startups)
+- **Interactive tools**: [Backdoor Visa Check](https://backdoorai.app/visa-check) · [H-1B Startups](https://backdoorai.app/h1b-startups)
 - **Data file**: [data.csv](./data.csv)
-
-## Columns
-
-`name, slug, domain, city, state, hiring_states, uscis_h1b_approvals, uscis_new_hires, uscis_transfers, uscis_as_of, dol_lca_filings, dol_lca_entry_level, dol_lca_as_of, dol_perm_filings, dol_perm_as_of, e_verify_enrolled, e_verify_as_of, roles, backdoor_profile_url, match_url`
 
 ## Top Verified Startups
 
@@ -18,9 +12,12 @@ Verified US startups matched across USCIS H-1B Employer Data Hub, DOL LCA filing
 | [Addepar](https://backdoorai.app/startups/addepar) | New York, NY | 65 | 16 | Yes | 6 | [Match](https://backdoorai.app/match?company=addepar) |
 | [Sumo Logic](https://backdoorai.app/startups/sumo-logic) | Redwood City, CA | 45 | 16 | Yes | 1 | [Match](https://backdoorai.app/match?job=ja059bc3ea9) |
 | [Aviatrix](https://backdoorai.app/startups/aviatrix) | Santa Clara, CA | 45 | 8 | Yes | 6 | [Match](https://backdoorai.app/match?company=aviatrix) |
+| [EliseAI](https://backdoorai.app/startups/eliseai) | New York, NY | 45 | 0 | No | 0 | [Match](https://backdoorai.app/match?job=j522fa4cac9) |
+| [Collective Health](https://backdoorai.app/startups/collective-health) | San Francisco, CA | 44 | 18 | No | 7 | [Match](https://backdoorai.app/match?company=collective-health) |
 | [OnePay](https://backdoorai.app/startups/onepay) | New York, NY | 43 | 20 | Yes | 5 | [Match](https://backdoorai.app/match?job=j0e965abd9a) |
 | [Machinify](https://backdoorai.app/startups/machinify) | Dallas, TX | 42 | 31 | Yes | 0 | [Match](https://backdoorai.app/match?job=jb7c4192fc9) |
 | [SnapLogic](https://backdoorai.app/startups/snaplogic) | San Mateo, CA | 42 | 16 | Yes | 2 | [Match](https://backdoorai.app/match?company=snaplogic) |
+| [Sila Nanotechnologies](https://backdoorai.app/startups/sila-nanotechnologies) | Alameda, CA | 42 | 0 | No | 0 | [Match](https://backdoorai.app/match?company=sila-nanotechnologies) |
 | [Cambridge Mobile Telematics](https://backdoorai.app/startups/cambridge-mobile-telematics) | Cambridge, MA | 41 | 14 | Yes | 7 | [Match](https://backdoorai.app/match?company=cambridge-mobile-telematics) |
 | [TraceLink](https://backdoorai.app/startups/tracelink) | Pune, MA | 41 | 4 | Yes | 6 | [Match](https://backdoorai.app/match?company=tracelink) |
 | [Varo Bank](https://backdoorai.app/startups/varo-bank) | San Francisco, CA | 40 | 13 | Yes | 3 | [Match](https://backdoorai.app/match?company=varo-bank) |
@@ -37,8 +34,3 @@ Verified US startups matched across USCIS H-1B Employer Data Hub, DOL LCA filing
 | [LeanTaaS](https://backdoorai.app/startups/leantaas) | Santa Clara, CA | 34 | 15 | Yes | 4 | [Match](https://backdoorai.app/match?job=j173afe204b) |
 | [SeatGeek](https://backdoorai.app/startups/seatgeek) | New York, NY | 33 | 19 | Yes | 4 | [Match](https://backdoorai.app/match?company=seatgeek) |
 | [Cohere](https://backdoorai.app/startups/cohere) | San Francisco, CA | 33 | 15 | Yes | 0 | [Match](https://backdoorai.app/match?company=cohere) |
-| [PathAI](https://backdoorai.app/startups/pathai) | Boston, MA | 33 | 13 | Yes | 0 | [Match](https://backdoorai.app/match?company=pathai) |
-| [Coalition](https://backdoorai.app/startups/coalition) | San Francisco, CA | 33 | 12 | Yes | 1 | [Match](https://backdoorai.app/match?company=coalition) |
-| [Socure](https://backdoorai.app/startups/socure) | Incline Village, NV | 32 | 13 | Yes | 4 | [Match](https://backdoorai.app/match?company=socure) |
-
-> Historical government filings reflect past sponsorship activity and do not guarantee sponsorship for every individual opening.

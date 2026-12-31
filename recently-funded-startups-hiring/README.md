@@ -1,42 +1,31 @@
 # Recently Funded Startups Hiring
 
-Startups with public funding rounds and currently active open roles verified on public ATS boards.
-
-- **Rows**: 151 funded startups with open roles
+- **Rows**: 20 funded startups with open roles
 - **Last synced**: 2026-12-31
 - **Interactive directory**: [Recently Funded Startups Hiring](https://backdoorai.app/funding)
 - **Data file**: [data.csv](./data.csv)
-
-## Columns
-
-`name, slug, domain, stage, funding_amount, last_funded_date, hq_location, remote_policy, industries, open_roles_count, sample_openings, backdoor_profile_url, match_url`
 
 ## Recently Funded Startups
 
 | Startup | Stage | Funding | Announced | Open Roles | Match |
 | --- | --- | --- | --- | ---: | --- |
-| [RevRag AI](https://backdoorai.app/startups/revrag-ai) | seed | $2.5 million | 2026-12-19 | 3 | [Match](https://backdoorai.app/match?company=revrag-ai) |
-| [Auroscale](https://backdoorai.app/startups/auroscale) | seed |  | 2026-12-19 | 2 | [Match](https://backdoorai.app/match?company=auroscale) |
-| [HUD](https://backdoorai.app/startups/hud) | series-a | $16 million | 2026-12-19 | 2 | [Match](https://backdoorai.app/match?company=hud) |
-| [Stable Money](https://backdoorai.app/startups/stable-money) | series-c | $25 million | 2026-12-19 | 2 | [Match](https://backdoorai.app/match?company=stable-money) |
-| [Axya](https://backdoorai.app/startups/axya) | series-a | $17 million | 2026-12-19 | 1 | [Match](https://backdoorai.app/match?company=axya) |
-| [Bachatt](https://backdoorai.app/startups/bachatt) | series-a |  | 2026-12-19 | 1 | [Match](https://backdoorai.app/match?company=bachatt) |
-| [Clera](https://backdoorai.app/startups/clera) | pre-seed | $3 million | 2026-12-19 | 1 | [Match](https://backdoorai.app/match?company=clera) |
-| [jhana](https://backdoorai.app/startups/jhana) | seed | $4 million | 2026-12-19 | 1 | [Match](https://backdoorai.app/match?company=jhana) |
-| [Kulfi](https://backdoorai.app/startups/kulfi) | series-c |  | 2026-12-19 | 1 | [Match](https://backdoorai.app/match?company=kulfi) |
-| [Hera](https://backdoorai.app/startups/hera) | series-a |  | 2026-12-18 | 2 | [Match](https://backdoorai.app/match?company=hera) |
-| [Corpus](https://backdoorai.app/startups/corpus) | seed |  | 2026-12-18 | 1 | [Match](https://backdoorai.app/match?company=corpus) |
-| [Track Titan](https://backdoorai.app/startups/track-titan) | seed | $5 million | 2026-12-18 | 1 | [Match](https://backdoorai.app/match?company=track-titan) |
-| [Qorelo](https://backdoorai.app/startups/qorelo) | seed | $3.5 million | 2026-12-17 | 1 | [Match](https://backdoorai.app/match?company=qorelo) |
-| [Amigo AI](https://backdoorai.app/startups/amigo-ai) | series-a |  | 2026-12-15 | 1 | [Match](https://backdoorai.app/match?company=amigo-ai) |
-| [Nat Habit](https://backdoorai.app/startups/nat-habit) | seed |  | 2026-12-14 | 2 | [Match](https://backdoorai.app/match?company=nat-habit) |
-| [Oolka](https://backdoorai.app/startups/oolka) | series-b | $45 million | 2026-12-14 | 1 | [Match](https://backdoorai.app/match?company=oolka) |
 | [Reo.Dev](https://backdoorai.app/startups/reo-dev-2b21) | series-a | $11.3 million | 2026-12-13 | 9 | [Match](https://backdoorai.app/match?job=j07def9a1ca) |
-| [Reo.Dev](https://backdoorai.app/startups/reo-dev) | series-a | $11.3 million | 2026-12-13 | 1 | [Match](https://backdoorai.app/match?company=reo-dev) |
-| [HappyRobot](https://backdoorai.app/startups/happyrobot) | series-c | $150 million | 2026-12-12 | 1 | [Match](https://backdoorai.app/match?company=happyrobot) |
-| [Moreta](https://backdoorai.app/startups/moreta) | series-c | $100 million | 2026-12-12 | 1 | [Match](https://backdoorai.app/match?company=moreta) |
-| [Taskade](https://backdoorai.app/startups/taskade) | seed |  | 2026-12-12 | 1 | [Match](https://backdoorai.app/match?company=taskade) |
-| [Sotant](https://backdoorai.app/startups/sotant) | seed | $8 million | 2026-12-11 | 1 | [Match](https://backdoorai.app/match?company=sotant) |
-| [VAHN](https://backdoorai.app/startups/vahn) | seed |  | 2026-12-11 | 1 | [Match](https://backdoorai.app/match?company=vahn) |
 | [Runlayer](https://backdoorai.app/startups/runlayer) | series-a | $90M | 2026-12-10 | 23 | [Match](https://backdoorai.app/match?job=j01a9bc9e1f) |
-| [LearnTube.ai](https://backdoorai.app/startups/learntube-ai) | seed |  | 2026-12-10 | 1 | [Match](https://backdoorai.app/match?company=learntube-ai) |
+| [Astrocade](https://backdoorai.app/startups/astrocade) | series-b | $60 million | 2026-12-09 | 8 | [Match](https://backdoorai.app/match?job=j36abb42b9e) |
+| [Formal](https://backdoorai.app/startups/formal) | series-a | $35 million | 2026-12-08 | 11 | [Match](https://backdoorai.app/match?job=j08993f349c) |
+| [Wield](https://backdoorai.app/startups/wield) | seed | $20 million | 2026-12-07 | 7 | [Match](https://backdoorai.app/match?job=j282d08226f) |
+| [Re-Leased](https://backdoorai.app/startups/re-leased) | series-c | $220m | 2026-12-02 | 8 | [Match](https://backdoorai.app/match?job=jf0fcac0345) |
+| [Jeeves](https://backdoorai.app/startups/jeeves) | series-c | $110 million | 2026-11-19 | 95 | [Match](https://backdoorai.app/match?job=j01f11294ee) |
+| [Daloopa](https://backdoorai.app/startups/daloopa) | series-c | $47 million | 2026-11-19 | 11 | [Match](https://backdoorai.app/match?job=j076d36eb78) |
+| [Pulley](https://backdoorai.app/startups/pulley) | series-b | $64 million | 2026-11-18 | 14 | [Match](https://backdoorai.app/match?job=j516b9e5ea2) |
+| [Finite State](https://backdoorai.app/startups/finite-state) | series-c | $27 million | 2026-11-10 | 9 | [Match](https://backdoorai.app/match?job=je2c5afb965) |
+| [Zus Health](https://backdoorai.app/startups/zus-health) | series-b | $33 million | 2026-11-10 | 4 | [Match](https://backdoorai.app/match?job=j0f0c8cfbca) |
+| [Murj](https://backdoorai.app/startups/murj) | series-b | $14.1M | 2026-11-04 | 5 | [Match](https://backdoorai.app/match?job=j76d37ebdf3) |
+| [Nous](https://backdoorai.app/startups/nous) | seed | $30 million | 2026-10-26 | 15 | [Match](https://backdoorai.app/match?job=j0d8b045460) |
+| [Steel](https://backdoorai.app/startups/steel) | seed |  | 2026-10-26 | 1 | [Match](https://backdoorai.app/match?job=j795aed7ea0) |
+| [Different](https://backdoorai.app/startups/different-a7b0) | seed | $48M | 2026-10-20 | 10 | [Match](https://backdoorai.app/match?job=j001d12c8a5) |
+| [Mural](https://backdoorai.app/startups/mural-pay) | series-a | $15 million | 2026-10-20 | 4 | [Match](https://backdoorai.app/match?job=j46335bbffd) |
+| [GovWell](https://backdoorai.app/startups/govwell) | seed | $35 million | 2026-10-19 | 8 | [Match](https://backdoorai.app/match?job=j18d81239c0) |
+| [Nourish](https://backdoorai.app/startups/nourish) | series-c | $100 million | 2026-10-13 | 59 | [Match](https://backdoorai.app/match?job=j7a4cb7d874) |
+| [Clasp](https://backdoorai.app/startups/clasp-8336) | series-b | $13.2M | 2026-10-08 | 2 | [Match](https://backdoorai.app/match?job=jc0d8cdd6e1) |
+| [Flai](https://backdoorai.app/startups/flai) | series-a | $27 million | 2026-10-06 | 21 | [Match](https://backdoorai.app/match?job=j0c2b489bdd) |

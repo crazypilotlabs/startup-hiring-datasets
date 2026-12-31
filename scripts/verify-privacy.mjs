@@ -5,7 +5,8 @@
  * Fails non-zero if ANY scanned file leaks:
  *   1. Non-UTF8 byte sequences or suspicious control bytes
  *   2. Any raw "@" character (bare "@", internal addresses, Unicode emails, handles — zero allowlist;
- *      only GitHub Actions "uses: owner/repo@ref" lines inside .github/workflows/*.yml are permitted)
+ *      inside .github/workflows/*.yml ONLY the exact leading "uses: owner/repo@ref" token is stripped
+ *      and the remainder of the line, including "# comments", is still scanned)
  *   3. Any obfuscated "@" ("%40", "&#64;", "&#x40;") or "mailto:" URI
  *   4. Any banned internal Backdoor database/outreach token (case-insensitive substring match)
  */
@@ -15,24 +16,35 @@ import { join, relative, resolve } from "node:path";
 
 const BANNED_TOKENS = [
   "company_writes",
+  "companywrites",
   "company_contacts",
+  "companycontacts",
   "verified_contact",
+  "verifiedcontact",
   "founder_replied",
   "founderreplied",
   "reply_week",
   "replyweek",
   "reply_rate",
   "replyrate",
-  "otherpeoplewrote",
   "other_people_wrote",
+  "otherpeoplewrote",
+  "writers_in_30d",
+  "writersin30d",
   "dnc_addresses",
+  "dncaddresses",
   "metadata.reports",
   "gmail_email",
+  "gmailemail",
   "replied_domains",
   "replieddomains",
   "crowding",
-  "writersin30d",
+  "mailbox_messages",
+  "mailboxmessages",
+  "send_claims",
+  "sendclaims",
   "backdoor-outreach",
+  "backdoor_outreach",
   "backdoor-accounts",
   "backdoor-user",
   "gmail_thread_id",
@@ -47,8 +59,8 @@ const MAILTO_RE = /mailto:/i;
 const OBFUSCATED_AT_RE = /(?:%40|&#0*64;?|&#x0*40;?)/gi;
 const RAW_AT_TOKEN_RE = /[^,\s"'<>()]*@[^,\s"'<>()]*/gu;
 const SUSPICIOUS_CONTROL_RE = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\u0080-\u009F\uFFFD]/g;
-const WORKFLOW_USES_LINE_RE =
-  /^\s*(?:-\s*)?uses:\s*[A-Za-z0-9_.-]+\/[A-Za-z0-9_./-]+@[A-Za-z0-9_.-]+(?:\s*#.*)?$/;
+const WORKFLOW_USES_REF_RE =
+  /^(\s*(?:-\s*)?)uses:\s+[A-Za-z0-9_.-]+\/[A-Za-z0-9_./-]+@[A-Za-z0-9._-]+/;
 
 const SKIP_DIRS = new Set([".git", "node_modules"]);
 const SKIP_FILES = new Set(["scripts/verify-privacy.mjs"]);
@@ -122,7 +134,7 @@ for (const { full, rel } of files) {
   const atScanContent = isWorkflowFile(rel)
     ? content
         .split(/\r?\n/)
-        .filter((line) => !WORKFLOW_USES_LINE_RE.test(line))
+        .map((line) => line.replace(WORKFLOW_USES_REF_RE, "$1"))
         .join("\n")
     : content;
 

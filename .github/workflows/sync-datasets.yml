@@ -1,0 +1,53 @@
+name: sync-datasets
+
+# Daily 05:00 UTC living dataset refresh for ALL 3 public Backdoor AI datasets:
+#   - us-everify-h1b-startups-hiring/
+#   - remote-startups-hiring-from-india/
+#   - recently-funded-startups-hiring/
+# Writes to a temporary staging directory first and enforces scripts/verify-privacy.mjs
+# BEFORE copying any file into tracked repository paths.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 5 * * *"
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Stage daily refresh of all 3 public datasets and verify privacy before write
+        env:
+          SITE_URL: https://backdoorai.app
+          JOBS_API_URL: https://jobs-api.backdoorai.app
+          ORIGIN_SECRET: ${{ secrets.ORIGIN_SECRET }}
+        run: |
+          set -euo pipefail
+          STAGE_DIR="$(mktemp -d)"
+          trap 'rm -rf "$STAGE_DIR"' EXIT
+          node scripts/refresh-datasets.mjs --out "$STAGE_DIR"
+          if [ -n "$(ls -A "$STAGE_DIR")" ]; then
+            node scripts/verify-privacy.mjs "$STAGE_DIR"
+            cp -R "$STAGE_DIR"/. .
+          else
+            echo "No live dataset files staged; keeping existing verified snapshots."
+          fi
+      - name: Final repository privacy gate before commit
+        run: node scripts/verify-privacy.mjs .
+      - name: Commit and push dataset updates
+        run: |
+          if git diff --quiet; then
+            echo "No dataset changes to commit."
+            exit 0
+          fi
+          git add -A
+          git -c user.name="backdoor-datasets-bot" -c user.email="backdoor-datasets-bot" commit -m "chore(datasets): daily public dataset refresh"
+          git push

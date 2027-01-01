@@ -1,7 +1,7 @@
 # US E-Verify, H-1B & Green Card (PERM) Startups Hiring
 
-- **Rows**: 2,104 clean startup employers
-- **Last synced**: 2026-12-31
+- **Rows**: 2,088 clean startup employers
+- **Last synced**: 2027-01-01
 - **Interactive tools**: [Backdoor Visa Check](https://backdoorai.app/visa-check) · [H-1B Startups](https://backdoorai.app/h1b-startups)
 - **Data file**: [data.csv](./data.csv)
 

@@ -1,7 +1,7 @@
 # US E-Verify, H-1B & Green Card (PERM) Startups Hiring
 
 - **Rows**: 2,088 clean startup employers
-- **Last synced**: 2027-01-01
+- **Last synced**: 2027-01-02
 - **Interactive tools**: [Backdoor Visa Check](https://backdoorai.app/visa-check) · [H-1B Startups](https://backdoorai.app/h1b-startups)
 - **Data file**: [data.csv](./data.csv)
 
@@ -12,7 +12,7 @@
 | [Addepar](https://backdoorai.app/startups/addepar) | New York, NY | 65 | 16 | Yes | 6 | [Match](https://backdoorai.app/match?company=addepar) |
 | [Sumo Logic](https://backdoorai.app/startups/sumo-logic) | Redwood City, CA | 45 | 16 | Yes | 1 | [Match](https://backdoorai.app/match?job=ja059bc3ea9) |
 | [Aviatrix](https://backdoorai.app/startups/aviatrix) | Santa Clara, CA | 45 | 8 | Yes | 6 | [Match](https://backdoorai.app/match?company=aviatrix) |
-| [EliseAI](https://backdoorai.app/startups/eliseai) | New York, NY | 45 | 0 | No | 0 | [Match](https://backdoorai.app/match?job=j522fa4cac9) |
+| [EliseAI](https://backdoorai.app/startups/eliseai) | New York, NY | 45 | 0 | No | 0 | [Match](https://backdoorai.app/match?job=j0979328904) |
 | [Collective Health](https://backdoorai.app/startups/collective-health) | San Francisco, CA | 44 | 18 | No | 7 | [Match](https://backdoorai.app/match?company=collective-health) |
 | [OnePay](https://backdoorai.app/startups/onepay) | New York, NY | 43 | 20 | Yes | 5 | [Match](https://backdoorai.app/match?job=j0e965abd9a) |
 | [Machinify](https://backdoorai.app/startups/machinify) | Dallas, TX | 42 | 31 | Yes | 0 | [Match](https://backdoorai.app/match?job=jb7c4192fc9) |

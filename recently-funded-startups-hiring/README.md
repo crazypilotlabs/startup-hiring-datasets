@@ -1,7 +1,7 @@
 # Recently Funded Startups Hiring
 
-- **Rows**: 23 funded startups with open roles
-- **Last synced**: 2027-01-01
+- **Rows**: 24 funded startups with open roles
+- **Last synced**: 2027-01-02
 - **Interactive directory**: [Recently Funded Startups Hiring](https://backdoorai.app/funding)
 - **Data file**: [data.csv](./data.csv)
 
@@ -21,6 +21,7 @@
 | [Daloopa](https://backdoorai.app/startups/daloopa) | series-c | $47 million | 2026-11-19 | 11 | [Match](https://backdoorai.app/match?job=j076d36eb78) |
 | [Pulley](https://backdoorai.app/startups/pulley) | series-b | $64 million | 2026-11-18 | 14 | [Match](https://backdoorai.app/match?job=j516b9e5ea2) |
 | [CrewAI](https://backdoorai.app/startups/crewai) | series-a | $20 million | 2026-11-17 | 17 | [Match](https://backdoorai.app/match?job=j3426edc816) |
+| [CodeRabbit](https://backdoorai.app/startups/coderabbit) | series-c | $60 million | 2026-11-12 | 53 | [Match](https://backdoorai.app/match?job=j05e49d6106) |
 | [Finite State](https://backdoorai.app/startups/finite-state) | series-c | $27 million | 2026-11-10 | 9 | [Match](https://backdoorai.app/match?job=je2c5afb965) |
 | [Zus Health](https://backdoorai.app/startups/zus-health) | series-b | $33 million | 2026-11-10 | 4 | [Match](https://backdoorai.app/match?job=j0f0c8cfbca) |
 | [Murj](https://backdoorai.app/startups/murj) | series-b | $14.1M | 2026-11-04 | 5 | [Match](https://backdoorai.app/match?job=j76d37ebdf3) |
